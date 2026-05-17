@@ -1,0 +1,10 @@
+# 忽略 Pandoc 生成的临时文件
+*.tmp
+
+# 忽略编辑器配置
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
