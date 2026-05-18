@@ -26,7 +26,7 @@ LangChain · LangGraph · DeepSeek API · RAG · Embedding · Function Calling �
 Python · FastAPI · 异步编程（asyncio）· RESTful API 设计 · MySQL · Redis · ChromaDB · 向量数据库
 
 **AI 协同开发**
-Claude Code ·  Codex · AI 编程工作流 · Skill 规范化管理
+Claude Code · Codex · AI 编程工作流 · Skill 规范化管理
 
 **工具与部署**
 Git · Linux · 微信小程序开发 · Docker基础 · 域名备案与服务器部署
@@ -51,19 +51,28 @@ Git · Linux · 微信小程序开发 · Docker基础 · 域名备案与服务�
 
 ---
 
-### RAG 知识库问答系统 + MCP Server
+### 个人知识库 + 自媒体创作工作流
 *个人项目* | 2025.04 - 2025.05
 
-**项目描述**：基于RAG技术构建的私有知识库问答系统，并封装为MCP Server供AI Agent调用，实现LLM应用的标准化工具暴露。
+**项目描述**：参考 Karpathy 提出的 LLM Wiki 理念（[原文](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)），构建持久化个人知识库，并基于此支撑自媒体内容创作全流程。
+
+**LLM Wiki 与传统 RAG 的核心区别**：
+- **传统 RAG**：每次查询都从原始文档中重新检索片段——LLM 每次"从零开始"，积累的知识无法复用。
+- **LLM Wiki**：引入持久化 wiki 层（Markdown 文件集合），LLM 每次摄取新资料时，将其提炼、整合、更新到已有的结构化 wiki 中——知识随时间不断沉淀、交叉引用、形成综合认知。
+
+**LLM Wiki 对个人小型知识库的优势**：
+- **零基础设施**：无需向量数据库，纯 Markdown 文件 + Obsidian 即可运行，降低维护成本
+- **知识复利**：新增资料会自动更新相关摘要页、实体页、概念页，知识体系随使用不断强化而非碎片堆积
+- **维护成本趋近于零**：LLM 自动处理交叉引用更新、矛盾标记、孤立页面清理，人类只负责提问题和判断价值
+- **更适合创作场景**：知识库本身就是结构化的内容素材库，可直接转化为选题、素材、框架，天然适配自媒体创作工作流
 
 **核心工作与成果**：
-- 设计文档导入流水线：文本读取 → 固定长度分块（500token + 50token重叠）→ Embedding向量化 → ChromaDB向量存储
-- 实现语义检索：用户提问向量化后，通过余弦相似度在ChromaDB中召回Top-K相关片段
-- 构建LLM生成链路：将检索结果拼入Prompt，调用DeepSeek大模型生成带引用来源的回答
-- **封装MCP Server**：基于FastMCP框架暴露`search_knowledge_base`工具，使Claude Code等AI客户端可直接调用知识库检索能力，实现LLM应用的标准化接口
-- 批量处理优化：Embedding阶段采用100条/批次批量请求，**API调用次数减少80%，文档导入效率提升5倍**
+- **知识库架构**：采用 LLM Wiki 三层架构（原始资料层 → Wiki 层 → Schema 规范层），构建 AI 学习笔记、技术调研、创作素材三大知识库
+- **RAG 能力整合**：保留向量语义检索作为查询入口，将检索结果路由至 Wiki 层综合回答，兼顾实时性与知识深度
+- **自媒体创作工作流**：Wiki 作为内容素材中枢，LLM 基于知识库自动生成选题大纲、初稿、风格适配稿，配合定时发布工具实现多平台稳定输出
+- **封装 MCP Server**：基于 FastMCP 框架暴露`search_knowledge_base`工具，使 Claude Code 等 AI 客户端可直接调用知识库检索能力
 
-**技术亮点**：RAG全流程落地 | 向量检索 | MCP协议 | Prompt Engineering | LLM应用开发
+**技术亮点**：LLM Wiki 理念 | 个人知识工程 | RAG + Wiki 混合架构 | 自媒体自动化 | MCP 协议
 
 ---
 
@@ -90,10 +99,6 @@ Git · Linux · 微信小程序开发 · Docker基础 · 域名备案与服务�
 - 运营AI技术方向公众号「皓月骑AI」及视频号（4000+粉丝），持续输出大模型应用、AI工具使用、开发实战等内容
 - 锻炼技术表达能力，保持对AI行业动态的敏感度
 
-**AI内容工作流搭建**
-- 独立设计并落地从内容创作到自媒体发布的全流程自动化工作流，覆盖选题策划、内容生成、风格适配、多平台分发等环节
-- 将AI工具链与发布流程深度整合，实现内容生产与分发的效率提升，支撑个人自媒体稳定输出
-
 **AI协同开发实践**
 - 深度使用Claude Code、Codex等AI编程工具提升开发效率
 - 在团队项目中建立Skill包规范，推动AI辅助编程的标准化落地
@@ -113,7 +118,7 @@ Git · Linux · 微信小程序开发 · Docker基础 · 域名备案与服务�
 
 ---
 
-
+## 自我评价
 
 - **AI工程化能力**：具备从需求到落地的完整项目经验，熟悉RAG、Agent、MCP等LLM应用技术
 - **AI协同开发**：深度使用Claude Code、Codex等AI工具，建立Skill规范提升团队效率
