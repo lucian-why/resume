@@ -1,197 +1,372 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>王皓月 - AI应用开发实习生</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>王皓月 - Agent / AI 应用开发实习生</title>
   <style>
     :root {
-      --primary: #2c3e50;
-      --secondary: #3498db;
-      --text: #333;
-      --light-bg: #f8f9fa;
-      --border: #e0e0e0;
+      --ink: #1f1f1f;
+      --muted: #4e5661;
+      --line: #2f5b86;
+      --light-line: #cfd8e3;
+      --paper: #ffffff;
+      --bg: #eef3f8;
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-      line-height: 1.7;
-      color: var(--text);
-      background: #f0f2f5;
-      padding: 20px;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      line-height: 1.42;
     }
-    .container {
-      max-width: 900px;
+
+    body {
+      padding: 20px 0 36px;
+    }
+
+    .resume {
+      width: 210mm;
+      min-height: 297mm;
       margin: 0 auto;
-      background: white;
-      padding: 50px 60px;
-      border-radius: 4px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      background: var(--paper);
+      box-shadow: 0 8px 30px rgba(42, 69, 98, 0.12);
+      padding: 16mm 14mm 14mm;
     }
-    h1 {
-      font-size: 2.2em;
-      color: var(--primary);
-      border-bottom: 2px solid var(--secondary);
-      padding-bottom: 10px;
-      margin-bottom: 15px;
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr 34mm;
+      gap: 10mm;
+      align-items: start;
+      margin-bottom: 8mm;
+    }
+
+    .identity h1 {
+      margin: 0 0 2mm;
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .identity .target {
+      margin: 0 0 5mm;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--line);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5mm 8mm;
+      font-size: 13px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: baseline;
+      gap: 2mm;
+      min-height: 6mm;
+    }
+
+    .contact-item .label {
+      min-width: 18mm;
+      font-weight: 700;
+    }
+
+    .photo-slot {
+      width: 34mm;
+      height: 46mm;
+      border: 1.2px solid var(--light-line);
+      border-radius: 2mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #768395;
+      font-size: 12px;
+      text-align: center;
+      background:
+        linear-gradient(135deg, #fafcff 0%, #f2f6fb 100%);
+      overflow: hidden;
+    }
+
+    .section {
+      margin-top: 6mm;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .section-title {
+      margin: 0 0 4mm;
+      padding-bottom: 1.5mm;
+      border-bottom: 1.8px solid var(--line);
+      font-size: 14px;
+      font-weight: 700;
+      color: #173a5c;
+      letter-spacing: 0;
+    }
+
+    .edu-row,
+    .project-head {
+      display: grid;
+      grid-template-columns: 1.45fr 1.1fr 0.7fr 1fr;
+      gap: 4mm;
+      align-items: baseline;
+      font-size: 13px;
+    }
+
+    .edu-row {
+      margin-bottom: 2mm;
+    }
+
+    .edu-row strong,
+    .project-head strong {
+      font-weight: 700;
+    }
+
+    .project {
+      margin-bottom: 5mm;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .project-head {
+      grid-template-columns: 1.6fr 0.9fr 1fr;
+      margin-bottom: 1.2mm;
+    }
+
+    .project-title {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .project-role {
+      text-align: center;
       font-weight: 600;
+      color: #2f3640;
     }
-    h2 {
-      font-size: 1.25em;
-      color: var(--primary);
-      margin-top: 28px;
-      margin-bottom: 12px;
-      border-left: 4px solid var(--secondary);
-      padding-left: 12px;
-      font-weight: 600;
+
+    .project-date {
+      text-align: right;
+      font-weight: 700;
     }
-    h3 {
-      font-size: 1.05em;
-      color: var(--primary);
-      margin-top: 16px;
-      margin-bottom: 8px;
-      font-weight: 600;
+
+    .lead,
+    .edu-meta,
+    .skill-group,
+    .tool-item {
+      font-size: 13px;
     }
-    p { margin-bottom: 10px; }
-    ul { margin-left: 20px; margin-bottom: 12px; }
-    li { margin-bottom: 6px; }
-    strong { color: var(--primary); font-weight: 600; }
-    a { color: var(--secondary); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+    .lead {
+      margin: 0 0 1.4mm;
+    }
+
+    .lead .label,
+    .skill-group .label,
+    .tool-item .label {
+      font-weight: 700;
+    }
+
+    .bullets {
+      margin: 0;
+      padding-left: 5.4mm;
+      font-size: 13px;
+    }
+
+    .bullets li {
+      margin: 0 0 1mm;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .compact-list li {
+      margin: 0 0 1.5mm;
+      font-size: 13px;
+    }
+
+    .skill-group,
+    .tool-item {
+      margin-bottom: 1.5mm;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
     @media print {
-      body { background: white; padding: 0; }
-      .container { box-shadow: none; padding: 30px 40px; }
+      html,
+      body {
+        background: #fff;
+      }
+
+      body {
+        padding: 0;
+      }
+
+      .resume {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      a {
+        text-decoration: none;
+      }
     }
-    @media (max-width: 768px) {
-      .container { padding: 30px 20px; }
-      body { padding: 10px; }
-      h1 { font-size: 1.8em; }
+
+    @media screen and (max-width: 900px) {
+      body {
+        padding: 0;
+      }
+
+      .resume {
+        width: 100%;
+        min-height: auto;
+        padding: 20px 16px 28px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-<h1 id="王皓月">王皓月</h1>
-<p><strong>求职意向：AI应用开发 / Agent开发实习生</strong></p>
-<ul>
-<li>电话：192-7172-1799</li>
-<li>邮箱：wangyuanyang054@gmail.com</li>
-<li>GitHub：<a
-href="https://github.com/lucian-why">github.com/lucian-why</a></li>
-<li>个人网站：<a href="https://chengjileida.cn">chengjileida.cn</a></li>
-<li>公众号：皓月骑AI</li>
-<li>所在城市：郑州（可接受远程/异地实习）</li>
-</ul>
-<hr />
-<h2 id="个人总结">个人总结</h2>
-<p>AI应用开发实践者，具备RAG知识库、Agent编排、MCP协议等LLM工程化落地经验。独立完成全栈项目（小程序+Web+后端），半个月从0到1交付上线。深度使用Claude
-Code、Codex等AI协同开发工具提升效率，带队参加软件杯并建立团队Skill规范。擅长将大模型能力产品化，持续输出AI技术内容（公众号4000+粉丝）。</p>
-<hr />
-<h2 id="技术栈">技术栈</h2>
-<p><strong>AI 应用与LLM工程</strong> LangChain · LangGraph · DeepSeek
-API · RAG · Embedding · Function Calling · MCP · Agent 编排 · Prompt
-Engineering</p>
-<p><strong>后端开发</strong> Python · FastAPI · 异步编程（asyncio）·
-RESTful API 设计 · MySQL · Redis · ChromaDB · 向量数据库</p>
-<p><strong>AI 协同开发</strong> Claude Code · Codex · AI 编程工作流 ·
-Skill 规范化管理</p>
-<p><strong>工具与部署</strong> Git · Linux · 微信小程序开发 · Docker基础
-· 域名备案与服务器部署</p>
-<hr />
-<h2 id="项目经历">项目经历</h2>
-<h3 id="成绩雷达-学生成绩管理小程序-web-端">成绩雷达 —
-学生成绩管理小程序 &amp; Web 端</h3>
-<p><em>独立全栈开发</em> | 2026.04（半个月从0到1交付上线）| <a
-href="https://chengjileida.cn">chengjileida.cn</a></p>
-<p><strong>项目描述</strong>：面向中小学生的成绩管理与分析工具，支持成绩录入、绩点计算、可视化分析，集成AI对话助手提供个性化学习建议。</p>
-<p><strong>核心工作与成果</strong>： -
-<strong>独立负责产品全生命周期</strong>：需求分析→小程序+Web端开发→后端API设计→域名备案→服务器部署，半个月内完成从0到1上线
-- 后端采用Python + FastAPI（原生异步），设计RESTful
-API，实现成绩CRUD、绩点算法、数据可视化接口 -
-<strong>集成AI对话功能</strong>：调用大模型API，学生可通过自然语言查询成绩、获取个性化学习建议（如”我这学期数学成绩下滑，怎么提升”）
--
-数据库设计：MySQL存储用户与成绩数据，Redis缓存热点数据，提升查询响应速度
-- 部署运维：完成域名备案与服务器部署，实现线上稳定访问</p>
-<p><strong>技术亮点</strong>：全栈独立开发 | FastAPI异步框架 |
-AI产品化思维 | 快速交付能力</p>
-<hr />
-<h3 id="个人知识库-自媒体创作工作流">个人知识库 + 自媒体创作工作流</h3>
-<p><em>个人项目</em> | 2025.04 - 2025.05</p>
-<p><strong>项目描述</strong>：参考 Karpathy 提出的 LLM Wiki 理念（<a
-href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">原文</a>），构建持久化个人知识库，并基于此支撑自媒体内容创作全流程。</p>
-<p><strong>LLM Wiki 与传统 RAG 的核心区别</strong>： - <strong>传统
-RAG</strong>：每次查询都从原始文档中重新检索片段——LLM
-每次”从零开始”，积累的知识无法复用。 - <strong>LLM
-Wiki</strong>：引入持久化 wiki 层（Markdown 文件集合），LLM
-每次摄取新资料时，将其提炼、整合、更新到已有的结构化 wiki
-中——知识随时间不断沉淀、交叉引用、形成综合认知。</p>
-<p><strong>LLM Wiki 对个人小型知识库的优势</strong>： -
-<strong>零基础设施</strong>：无需向量数据库，纯 Markdown 文件 + Obsidian
-即可运行，降低维护成本 -
-<strong>知识复利</strong>：新增资料会自动更新相关摘要页、实体页、概念页，知识体系随使用不断强化而非碎片堆积
-- <strong>维护成本趋近于零</strong>：LLM
-自动处理交叉引用更新、矛盾标记、孤立页面清理，人类只负责提问题和判断价值
--
-<strong>更适合创作场景</strong>：知识库本身就是结构化的内容素材库，可直接转化为选题、素材、框架，天然适配自媒体创作工作流</p>
-<p><strong>核心工作与成果</strong>： - <strong>知识库架构</strong>：采用
-LLM Wiki 三层架构（原始资料层 → Wiki 层 → Schema 规范层），构建 AI
-学习笔记、技术调研、创作素材三大知识库 - <strong>RAG
-能力整合</strong>：保留向量语义检索作为查询入口，将检索结果路由至 Wiki
-层综合回答，兼顾实时性与知识深度 -
-<strong>自媒体创作工作流</strong>：Wiki 作为内容素材中枢，LLM
-基于知识库自动生成选题大纲、初稿、风格适配稿，配合定时发布工具实现多平台稳定输出
-- <strong>封装 MCP Server</strong>：基于 FastMCP
-框架暴露<code>search_knowledge_base</code>工具，使 Claude Code 等 AI
-客户端可直接调用知识库检索能力</p>
-<p><strong>技术亮点</strong>：LLM Wiki 理念 | 个人知识工程 | RAG + Wiki
-混合架构 | 自媒体自动化 | MCP 协议</p>
-<hr />
-<h3 id="软件杯-大学生学习工具平台团队项目">软件杯 —
-大学生学习工具平台（团队项目）</h3>
-<p><em>队长 / 后端负责人</em> | 2025.03 - 至今</p>
-<p><strong>项目描述</strong>：全国大学生软件创新大赛参赛作品，面向大学生的智能化学习辅助平台，核心功能已完成并进入优化阶段。</p>
-<p><strong>核心工作与成果</strong>： -
-担任队长，负责后端架构设计与核心功能开发，协调5人团队分工推进 -
-<strong>架构设计</strong>：针对AI时代开发特点，按功能板块（用户系统、学习路径、资源推荐、AI问答等）拆分系统模块，各模块通过标准化API与事件机制通信，显著降低团队成员开发的耦合度，提升协作效率
--
-后端基于Python，采用<strong>LangGraph实现Agent编排</strong>：将学习规划、资料检索、问答等能力拆解为可复用的Agent节点，通过状态图管理复杂工作流
--
-设计数据库架构与API规范，实现用户系统、学习路径生成、资源推荐等核心模块
--
-<strong>团队规范化管理</strong>：设计并维护团队级Skill仓库，统一代码风格、分支管理与文档模板等开发规范，推动AI辅助编程的标准化落地，确保项目各环节输出一致性，降低协作成本
-- 当前状态：核心功能已完成，进入优化与文档阶段</p>
-<p><strong>技术亮点</strong>：LangGraph Agent编排 | 团队管理 |
-Skill规范化协同 | 复杂业务架构</p>
-<hr />
-<h2 id="其他亮点">其他亮点</h2>
-<p><strong>技术自媒体</strong> -
-运营AI技术方向公众号「皓月骑AI」及视频号（4000+粉丝），持续输出大模型应用、AI工具使用、开发实战等内容
-- 锻炼技术表达能力，保持对AI行业动态的敏感度</p>
-<p><strong>AI协同开发实践</strong> - 深度使用Claude
-Code、Codex等AI编程工具提升开发效率 -
-在团队项目中建立Skill包规范，推动AI辅助编程的标准化落地</p>
-<p><strong>开源与学习</strong> -
-活跃于GitHub，持续迭代个人项目（RAG、小程序等） -
-系统学习FastAPI、LangChain、MCP等AI应用开发技术栈，完成FastAPI、LangChain、Kubernetes等技术调研报告</p>
-<hr />
-<h2 id="教育背景">教育背景</h2>
-<p><strong>河南工业大学</strong> |
-数据科学与大数据技术（人工智能与大数据学院） 2024.09 - 2028.06（预计）|
-本科</p>
-<ul>
-<li>主修课程：Python程序设计、数据结构、数据库原理、机器学习基础、大数据技术</li>
-</ul>
-<hr />
-<h2 id="自我评价">自我评价</h2>
-<ul>
-<li><strong>AI工程化能力</strong>：具备从需求到落地的完整项目经验，熟悉RAG、Agent、MCP等LLM应用技术</li>
-<li><strong>AI协同开发</strong>：深度使用Claude
-Code、Codex等AI工具，建立Skill规范提升团队效率</li>
-<li><strong>全栈开发经验</strong>：独立完成小程序+Web+后端的全流程开发，理解产品与技术的关系</li>
-<li><strong>快速学习能力</strong>：主动跟进LangGraph、MCP等前沿技术，能短期内掌握新框架并落地</li>
-<li><strong>团队协作</strong>：带队参加软件杯，具备项目规划、任务分配、代码Review的经验</li>
-</ul>
-  </div>
+  <main class="resume">
+    <header class="topbar">
+      <section class="identity">
+        <h1>王皓月</h1>
+        <p class="target">求职意向：Agent 开发 / AI 应用开发实习生</p>
+        <div class="contact-grid">
+          <div class="contact-item"><span class="label">电话：</span><span>19271721799</span></div>
+          <div class="contact-item"><span class="label">邮箱：</span><span>wangyuanyang054@gmail.com</span></div>
+          <div class="contact-item"><span class="label">现居城市：</span><span>郑州</span></div>
+          <div class="contact-item"><span class="label">GitHub：</span><span>github.com/lucian-why</span></div>
+          <div class="contact-item"><span class="label">公众号：</span><span>皓月骑AI</span></div>
+          <div class="contact-item"><span class="label">实习方式：</span><span>可接受远程 / 异地实习</span></div>
+        </div>
+      </section>
+      <aside class="photo-slot">证件照占位</aside>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">教育背景</h2>
+      <div class="edu-row">
+        <strong>河南工业大学</strong>
+        <span>数据科学与大数据技术</span>
+        <span>本科</span>
+        <span style="text-align: right;">2024.09 - 2028.06（预计）</span>
+      </div>
+      <p class="edu-meta">
+        <strong>主修课程：</strong>Python 程序设计、数据结构、数据库原理、机器学习基础、大数据技术
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">项目经历</h2>
+
+      <article class="project">
+        <div class="project-head">
+          <div class="project-title">成绩雷达 - 学生成绩管理小程序 &amp; Web 端</div>
+          <div class="project-role">独立全栈开发</div>
+          <div class="project-date">2026.04</div>
+        </div>
+        <p class="lead"><span class="label">项目简介：</span>面向中小学生的成绩管理与分析工具，支持成绩录入、绩点计算、可视化分析，并集成 AI 对话能力辅助成绩解读与学习建议生成。</p>
+        <ul class="bullets">
+          <li><strong>半个月完成从 0 到上线的全流程交付</strong>：独立完成需求梳理、产品设计、小程序与 Web 前端开发、后端 API 设计、域名备案与服务器部署。</li>
+          <li><strong>解决成绩记录分散、分析弱的问题</strong>：围绕成绩录入、绩点计算、趋势分析等场景设计核心功能，提升用户对学习情况的查看与整理效率。</li>
+          <li><strong>集成 AI 对话功能</strong>：支持通过自然语言查询成绩表现、生成个性化学习建议，增强产品交互体验与分析能力。</li>
+          <li><strong>后端工程实现</strong>：基于 Python + FastAPI 设计 RESTful API，完成成绩 CRUD、绩点算法、可视化分析接口等核心服务。</li>
+          <li><strong>数据与性能设计</strong>：使用 MySQL 存储用户与成绩数据，Redis 缓存热点查询结果，保障线上访问与查询响应。</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <div class="project-title">多模型分级调用策略实践 - Token 降本增效</div>
+          <div class="project-role">个人项目</div>
+          <div class="project-date">2025.04 - 2025.05</div>
+        </div>
+        <p class="lead"><span class="label">项目简介：</span>面向内容生成与 AI 协作场景，设计多模型分级调用策略，在保证复杂任务质量的同时减少高成本模型的非必要调用。</p>
+        <ul class="bullets">
+          <li><strong>解决统一调用高成本模型带来的浪费</strong>：针对改写、风格适配、简单生成等轻任务成本过高问题，梳理不同任务的复杂度层级。</li>
+          <li><strong>设计分级调用策略</strong>：默认任务走轻量模型，复杂分析与高要求生成任务切换至 Pro 模型，形成面向场景的调用方式。</li>
+          <li><strong>围绕真实工作流落地</strong>：在自媒体内容生成、选题整理、风格适配等任务中应用该策略，减少高成本模型在轻任务上的过度使用。</li>
+          <li><strong>验证降本效果</strong>：结合实际使用过程对调用情况进行统计，Token 消耗降低约 <strong>30%</strong>。</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <div class="project-title">个人知识库 + 自媒体创作工作流</div>
+          <div class="project-role">个人项目</div>
+          <div class="project-date">2025.04 - 2025.05</div>
+        </div>
+        <p class="lead"><span class="label">项目简介：</span>围绕个人学习与内容创作场景，构建基于 LLM Wiki 思路的个人知识库，并结合飞书 CLI 与内容生产流程，形成资料沉淀、选题整理、内容生成与复用的自媒体创作工作流。</p>
+        <ul class="bullets">
+          <li><strong>解决创作资料分散、重复检索成本高的问题</strong>：将原始资料持续沉淀为可复用的 Markdown 知识库，降低内容生产中的资料整理与回溯成本。</li>
+          <li><strong>构建个人知识工程体系</strong>：围绕 AI 学习笔记、技术调研、创作素材等内容设计知识库结构，支持知识持续更新与交叉引用。</li>
+          <li><strong>打通创作工作流</strong>：结合飞书 CLI 与个人知识库能力，将资料管理、选题整理、内容生成、风格适配等步骤串联为可复用流程。</li>
+          <li><strong>封装知识库调用能力</strong>：基于 FastMCP 暴露 <code>search_knowledge_base</code> 工具，使 AI 客户端可直接接入知识库检索与问答能力。</li>
+          <li><strong>真实场景验证</strong>：将工作流应用于自媒体内容创作与选题迭代，全网累计粉丝 <strong>5000+</strong>，形成“知识沉淀 - 内容生成 - 发布复盘”的闭环。</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <div class="project-title">软件杯 - 高等教育个性化学习多智能体系统</div>
+          <div class="project-role">队长</div>
+          <div class="project-date">2025.03 - 至今</div>
+        </div>
+        <p class="lead"><span class="label">项目简介：</span>全国大学生软件创新大赛参赛作品，面向高等教育场景构建支持资料管理、RAG 溯源问答、学习资源生成、测评反馈、学生画像和学习伙伴的多智能体学习系统。</p>
+        <ul class="bullets">
+          <li><strong>担任队长并负责后端核心设计</strong>：协调 5 人团队推进，围绕功能模块建立团队级 Skill 仓库，统一协作方式、代码规范与文档规范。</li>
+          <li><strong>解决多人 AI 协同开发中的协作摩擦问题</strong>：通过 Skill 化能力封装，使成员围绕明确功能模块进行分工协作，沉淀可复用的 AI 编程协作规范。</li>
+          <li><strong>多智能体系统设计</strong>：基于 FastAPI + SurrealDB + LangGraph 构建学习业务层，设计 7-Agent 编排体系，覆盖画像提取、路径规划、资源生成、测评反馈、学习答疑等核心环节。</li>
+          <li><strong>RAG 与防幻觉能力建设</strong>：结合向量检索与全文检索，为生成结果增加引用来源审查与事实风险检查，增强内容可靠性。</li>
+          <li><strong>部署落地</strong>：使用 Docker Compose 编排 SurrealDB + FastAPI + Next.js 全栈服务，并完成云端部署与自动更新脚本配置。</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">技术能力</h2>
+      <div class="skill-group"><span class="label">AI 应用开发：</span>RAG 知识库构建、Agent 编排、MCP 工具接入、Prompt 设计、多模型分级调用策略</div>
+      <div class="skill-group"><span class="label">后端与数据：</span>Python、FastAPI、RESTful API 设计、MySQL、Redis、ChromaDB、异步编程</div>
+      <div class="skill-group"><span class="label">产品与交付：</span>小程序 / Web 全栈开发、需求拆解、上线部署、域名备案、基础运维</div>
+      <div class="skill-group"><span class="label">AI 协同开发：</span>Claude Code、Codex、Skill 规范化协作、AI 编程工作流搭建</div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">个人产品与工具实践</h2>
+      <ul class="compact-list">
+        <li><span class="label">持续开发并自用多款 Android 本地效率工具：</span>围绕搜索、定位、信息整理等个人高频场景，将真实生活中的重复摩擦快速转化为轻量可用的小工具。</li>
+        <li><span class="label">QuickGo - 搜索直达工具：</span>针对打开内容平台后容易被首页推荐分散注意力的问题，开发搜索直达 App，支持输入平台名称与关键词后直接跳转至目标平台搜索结果页，减少信息流干扰；项目已开源至 GitHub。</li>
+        <li><span class="label">位置定位小工具：</span>针对日常停车后难以快速回忆车辆位置的问题，开发轻量位置记录与回查工具，支持随手记录当前位置并快速定位回找，提升个人出行效率。</li>
+      </ul>
+    </section>
+  </main>
 </body>
 </html>
